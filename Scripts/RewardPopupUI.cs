@@ -5,7 +5,7 @@ using UnityEngine;
 public class RewardPopupUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text popupText;
-    [SerializeField] private float showTime = 0.7f;
+    [SerializeField] private float showTimer = 0.7f;
 
     private Coroutine hideRoutine;
 
@@ -39,7 +39,7 @@ public class RewardPopupUI : MonoBehaviour
 
     private IEnumerator HideAfterDelay()
     {
-        yield return new WaitForSeconds(showTime);
+        yield return new WaitForSeconds(showTimer);
 
         popupText.gameObject.SetActive(false);
         hideRoutine = null;
